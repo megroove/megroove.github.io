@@ -1,7 +1,7 @@
 # Megroove の停止スイッチ。止めたい行の「動かす」を「止める」に書き換えて保存する。
 # 詳しい手順: https://github.com/megroove/megroove-web/blob/main/docs/service-stop.md
 
-アプリ全体: 試す
+アプリ全体: 動かす
 AI読み取り: 動かす
 Plusの申し込み: 動かす
 
