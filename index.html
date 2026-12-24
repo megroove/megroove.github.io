@@ -23,7 +23,20 @@
 <meta name="twitter:image" content="https://megroove.github.io/og.png">
 <style>html,body{background:#140a05;margin:0}</style>
 <!-- Cloudflare Web Analytics（匿名・Cookieレス。記録内容は送信しない） -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9896b997d246463ebbfa0c2e67f80a7e"}'></script>
+<script>
+// 計測しない端末では読み込まない: 本番以外・自動操作のブラウザ・アプリの「開発者モード」・「利用状況の送信」オフ
+// （アプリと同じ megroove.github.io なので設定を共有できる。判定はアプリの src/analytics/measure.ts と同じ）
+(function(){
+  try{
+    if(location.hostname!=='megroove.github.io'||navigator.webdriver||/Headless/i.test(navigator.userAgent))return;
+    if(localStorage.getItem('megroove-dev-mode')==='1'||localStorage.getItem('megroove-analytics-off')==='1')return;
+  }catch(e){}
+  var s=document.createElement('script');
+  s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon','{"token":"9896b997d246463ebbfa0c2e67f80a7e","spa":false}');
+  document.head.appendChild(s);
+})();
+</script>
 <!-- End Cloudflare Web Analytics -->
 </head>
 <body>
